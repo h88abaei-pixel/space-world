@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b20">
+<title>SPACE WORLD | دنیای فضا</title>
+<style>
+:root{--bg:#070b20;--panel:#111a39;--cyan:#62e8ff;--gold:#ffd76a;--text:#f4f7ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle at 50% 0,#1b2860 0,#070b20 55%,#030611 100%);color:var(--text);overflow-x:hidden}
+header{padding:24px 16px 10px;text-align:center;position:relative;z-index:1}
+h1{font-size:clamp(2rem,8vw,4rem);margin:8px 0;color:var(--cyan);text-shadow:0 0 18px #42cfff}
+.sub{color:#c6d6ff}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px auto}
+button,a.btn{border:1px solid #5274c9;background:#172653;color:white;border-radius:12px;padding:11px 16px;font-size:15px;text-decoration:none;cursor:pointer}
+button:hover,a.btn:hover{background:#254080}
+section{width:min(920px,92%);margin:22px auto;background:#0d1530dd;border:1px solid #30477f;border-radius:20px;padding:22px;box-shadow:0 12px 35px #0005}
+h2{color:var(--gold);margin-top:0}
+.hero{text-align:center;line-height:1.9}
+.planets{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;font-size:48px;margin:18px}
+.planet{animation:float 3s ease-in-out infinite}
+.planet:nth-child(2){animation-delay:.4s}.planet:nth-child(3){animation-delay:.8s}
+@keyframes float{50%{transform:translateY(-13px) rotate(8deg)}}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(2px 2px at 10% 20%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 70% 30%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 40% 75%,#9feaff 50%,transparent 60%),radial-gradient(1px 1px at 90% 80%,#fff 50%,transparent 60%);background-size:230px 210px;opacity:.65;animation:twinkle 5s linear infinite}
+@keyframes twinkle{50%{opacity:.25}}
+main{position:relative;z-index:1}
+#gameWrap{max-width:560px;margin:auto}
+#game{display:block;width:100%;height:auto;background:linear-gradient(#050b27,#111d48);border:2px solid #5b7bc5;border-radius:14px;touch-action:none}
+.gamebar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0;color:#dce7ff}
+.controls{display:flex;justify-content:center;gap:14px;margin-top:12px}
+.controls button{min-width:100px;font-size:22px}
+.note{font-size:13px;color:#b9c9ed;line-height:1.8}
+footer{text-align:center;color:#8da2d7;padding:24px;position:relative;z-index:1}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<header>
+  <div style="font-size:42px">🪐 🚀 🌌</div>
+  <h1>SPACE WORLD</h1>
+  <div class="sub">به دنیای شگفت‌انگیز فضا خوش آمدی!</div>
+  <nav>
+    <a class="btn" href="#about">درباره فضا</a>
+    <a class="btn" href="#gameSection">بازی فضایی</a>
+    <button id="modeBtn">☀️ حالت روز</button>
+    <button id="musicBtn">🎵 پخش موسیقی</button>
+  </nav>
+</header>
+<main>
+<section class="hero" id="about">
+  <h2>آمادهٔ یک ماجراجویی کیهانی هستی؟</h2>
+  <p>از زمین آبی و زیبای ما تا سیاره‌های دوردست، جهان پر از رازهای هیجان‌انگیز است. سفینه‌ات را آماده کن و به کشف فضا برو!</p>
+  <div class="planets"><span class="planet">🌍</span><span class="planet">🪐</span><span class="planet">🔴</span><span class="planet">🌙</span><span class="planet">👨‍🚀</span></div>
+  <p>⭐ هر ستاره یک داستان دارد؛ شاید ماجراجویی بعدی مال تو باشد! ⭐</p>
+</section>
+<section id="gameSection">
+  <h2>🚀 بازی: شکارچی ستاره‌ها</h2>
+  <p>با سفینه حرکت کن، ستاره‌ها را بگیر و از شهاب‌سنگ‌ها دوری کن. هر ستاره ۱۰ امتیاز دارد.</p>
+  <div id="gameWrap">
+    <div class="gamebar"><span>امتیاز: <b id="score">0</b></span><span>جان: <b id="lives">3</b> ❤️</span><span>رکورد: <b id="best">0</b> 🏆</span></div>
+    <canvas id="game" width="480" height="600" aria-label="بازی شکارچی ستاره‌ها"></canvas>
+    <div class="controls"><button id="left">⬅️</button><button id="start">شروع / شروع دوباره</button><button id="right">➡️</button></div>
+    <p class="note">در گوشی از دکمه‌های چپ و راست استفاده کن. در رایانه می‌توانی از کلیدهای جهت‌دار استفاده کنی.</p>
+  </div>
+</section>
+<section>
+  <h2>🛰️ پیام فرمانده</h2>
+  <p>فضانورد کوچولو، کنجکاو بمان، چیزهای تازه یاد بگیر و هیچ‌وقت از پرسیدن سؤال نترس. سفر بزرگ تو تازه شروع شده!</p>
+</section>
+</main>
+<footer>ساخته‌شده با علاقه برای دوست‌داران فضا | SPACE WORLD</footer>
+<script>
+const modeBtn=document.getElementById('modeBtn');
+let day=false;
+modeBtn.addEventListener('click',()=>{day=!day;document.body.style.background=day?'linear-gradient(#8bdcff,#eaf8ff)':'radial-gradient(circle at 50% 0,#1b2860 0,#070b20 55%,#030611 100%)';document.body.style.color=day?'#10234b':'#f4f7ff';modeBtn.textContent=day?'🌙 حالت شب':'☀️ حالت روز';});
+let audioCtx=null,osc=null,gain=null,music=false;
+document.getElementById('musicBtn').addEventListener('click',()=>{
+  const btn=document.getElementById('musicBtn');
+  if(!music){audioCtx=new (window.AudioContext||window.webkitAudioContext)();osc=audioCtx.createOscillator();gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=220;gain.gain.value=.035;osc.connect(gain);gain.connect(audioCtx.destination);osc.start();music=true;btn.textContent='🔇 توقف موسیقی';}
+  else{osc.stop();audioCtx.close();music=false;btn.textContent='🎵 پخش موسیقی';}
+});
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+const scoreEl=document.getElementById('score'),livesEl=document.getElementById('lives'),bestEl=document.getElementById('best');
+let best=Number(localStorage.getItem('spaceWorldBest')||0);bestEl.textContent=best;
+let player={x:220,y:525,w:42,h:48,speed:6},items=[],score=0,lives=3,running=false,frame=0,keys={left:false,right:false},raf=0;
+function reset(){cancelAnimationFrame(raf);player.x=219;items=[];score=0;lives=3;frame=0;running=true;updateHud();loop();}
+function updateHud(){scoreEl.textContent=score;livesEl.textContent=lives;bestEl.textContent=best;}
+function spawn(){const star=Math.random()<.58;items.push({x:18+Math.random()*420,y:-30,r:star?12:17,type:star?'star':'rock',speed:2.4+Math.random()*2+Math.min(score/250,3)});}
+function drawPlayer(){ctx.font='42px Arial';ctx.textAlign='center';ctx.fillText('🚀',player.x+player.w/2,player.y+player.h);}
+function draw(){ctx.clearRect(0,0,480,600);ctx.fillStyle='#ffffff';for(let i=0;i<42;i++){let x=(i*83)%480,y=(i*137+frame*1.1)%600;ctx.globalAlpha=.45+(i%3)*.18;ctx.fillRect(x,y,2,2);}ctx.globalAlpha=1;
+  drawPlayer();
+  items.forEach(o=>{ctx.font='30px Arial';ctx.textAlign='center';ctx.fillText(o.type==='star'?'⭐':'☄️',o.x,o.y);});
+  if(!running){ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='bold 25px Tahoma';ctx.fillText('برای شروع دکمه را بزن!',240,275);}
+}
+function loop(){if(!running){draw();return;}frame++;if(frame%48===0)spawn();if(keys.left)player.x-=player.speed;if(keys.right)player.x+=player.speed;player.x=Math.max(0,Math.min(480-player.w,player.x));
+  for(let i=items.length-1;i>=0;i--){let o=items[i];o.y+=o.speed;let hit=o.x>player.x-8&&o.x<player.x+player.w+8&&o.y>player.y+4&&o.y<player.y+player.h+12;if(hit){if(o.type==='star')score+=10;else lives--;items.splice(i,1);updateHud();if(score>best){best=score;localStorage.setItem('spaceWorldBest',best);}if(lives<=0){running=false;draw();ctx.fillStyle='#ffd76a';ctx.font='bold 34px Tahoma';ctx.textAlign='center';ctx.fillText('پایان بازی!',240,330);ctx.font='20px Tahoma';ctx.fillText('امتیاز تو: '+score,240,370);updateHud();return;}continue;}if(o.y>630)items.splice(i,1);}
+  updateHud();draw();raf=requestAnimationFrame(loop);
+}
+document.getElementById('start').addEventListener('click',reset);
+function keyDown(e){if(['ArrowLeft','ArrowRight'].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft')keys.left=true;if(e.key==='ArrowRight')keys.right=true;}
+function keyUp(e){if(e.key==='ArrowLeft')keys.left=false;if(e.key==='ArrowRight')keys.right=false;}
+window.addEventListener('keydown',keyDown);window.addEventListener('keyup',keyUp);
+function hold(id,dir){const b=document.getElementById(id);b.addEventListener('pointerdown',e=>{e.preventDefault();keys[dir]=true;});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[dir]=false));}
+hold('left','left');hold('right','right');draw();
+</script>
+</body>
+</html>
